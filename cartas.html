@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cartas coleccionables — El Calabozo de Papel. Mitos y Leyendas, Pokémon TCG y Magic: The Gathering." />
+  <title>Cartas Coleccionables — El Calabozo de Papel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">⚔ El Calabozo de Papel</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estrategia.html">Estrategia</a></li>
+        <li><a href="familiares.html">Familiares</a></li>
+        <li><a href="fiestas.html">Fiestas</a></li>
+        <li><a href="cartas.html" class="active" aria-current="page">Cartas</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══ NAV INTERNA ══════════════════════════════════ -->
+  <nav class="internal-nav" aria-label="Navegación entre categorías">
+    <div class="internal-nav-inner">
+      <span class="internal-nav-label">Categorías:</span>
+      <a href="index.html">🏠 Inicio</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="estrategia.html">⚔ Estrategia</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="familiares.html">🏠 Familiares</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="fiestas.html">🎉 Fiestas</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="cartas.html" class="current" aria-current="page">🃏 Cartas</a>
+    </div>
+  </nav>
+
+  <!-- ══ CATEGORY HERO ════════════════════════════════ -->
+  <header class="category-hero" role="banner">
+    <span class="category-icon" aria-hidden="true">🃏</span>
+    <h1 class="category-title">Cartas Coleccionables</h1>
+    <p class="category-subtitle">Construye tu mazo, forja tu leyenda</p>
+  </header>
+
+  <!-- ══ CONTENIDO PRINCIPAL ══════════════════════════ -->
+  <main class="main-content" id="main">
+
+    <p class="section-label">Catálogo</p>
+    <h2 class="section-title">Juegos Disponibles</h2>
+
+    <div class="games-grid" role="list">
+
+      <!-- ── MITOS Y LEYENDAS ───────────────────── -->
+      <article class="game-card" role="listitem">
+        <div class="game-card-img-wrap">
+          <img
+            src="https://picsum.photos/seed/mitos-leyendas-chile/400/300"
+            alt="Mitos y Leyendas — cartas coleccionables"
+            loading="lazy"
+          />
+          <span class="badge badge-discount badge-corner" aria-label="Con descuento">🏷 Oferta</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-name">Mitos y Leyendas</h3>
+          <p class="game-desc">
+            El TCG nacional que conquistó Latinoamérica. Convoca héroes y criaturas
+            del folclore iberoamericano, lanza hechizos y tácticas ancestrales para
+            derrotar a tu oponente en duelos épicos de cartas coleccionables.
+          </p>
+          <div class="game-card-footer">
+            <span class="game-price">$15.990</span>
+            <span class="badge badge-discount" aria-label="Con descuento">✔ Con Descuento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── POKÉMON TCG ─────────────────────────── -->
+      <article class="game-card" role="listitem">
+        <div class="game-card-img-wrap">
+          <img
+            src="https://picsum.photos/seed/pokemon-tcg-cards/400/300"
+            alt="Pokémon TCG — cartas coleccionables"
+            loading="lazy"
+          />
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-name">Pokémon TCG</h3>
+          <p class="game-desc">
+            El juego de cartas más famoso del planeta. Construye un mazo con tus
+            Pokémon favoritos, elige tus Entrenadores y energías, y desafía a tus
+            amigos en batallas estratégicas por convertirte en el mejor Entrenador.
+          </p>
+          <div class="game-card-footer">
+            <span class="game-price">$32.990</span>
+            <span class="badge badge-no-discount" aria-label="Sin descuento">✖ Sin Descuento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── MAGIC: THE GATHERING ───────────────── -->
+      <article class="game-card" role="listitem">
+        <div class="game-card-img-wrap">
+          <img
+            src="https://picsum.photos/seed/magic-gathering-fantasy/400/300"
+            alt="Magic: The Gathering — cartas coleccionables"
+            loading="lazy"
+          />
+          <span class="badge badge-discount badge-corner" aria-label="Con descuento">🏷 Oferta</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-name">Magic: The Gathering</h3>
+          <p class="game-desc">
+            El fundador de los TCG modernos, con más de 30 años de historia. Conviértete
+            en un planeswalker, lanza hechizos, invoca criaturas y dominios de maná
+            en duelos de profundidad estratégica sin igual.
+          </p>
+          <div class="game-card-footer">
+            <span class="game-price">$29.990</span>
+            <span class="badge badge-discount" aria-label="Con descuento">✔ Con Descuento</span>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /games-grid -->
+
+    <hr class="divider-gold" aria-hidden="true" />
+
+    <!-- Navegación entre categorías (inferior) -->
+    <nav aria-label="Navegar entre categorías" style="text-align:center; padding: 1rem 0;">
+      <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+      <p style="font-family: var(--font-heading); font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--clr-text-muted); margin-bottom: 0.75rem;">
+        Seguir explorando
+      </p>
+      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+        <a href="estrategia.html" style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">⚔ Estrategia</a>
+        <a href="familiares.html" style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">🏠 Familiares</a>
+        <a href="fiestas.html"   style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">🎉 Fiestas</a>
+        <a href="index.html"     style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">← Volver al Inicio</a>
+      </div>
+    </nav>
+
+  </main>
+
+  <!-- ══ FOOTER ════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-brand">⚔ El Calabozo de Papel</p>
+    <p class="footer-text">
+      Catálogo de Juegos de Mesa &mdash; Todos los derechos reservados &copy; 2025
+    </p>
+  </footer>
+
+</body>
+</html>

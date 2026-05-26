@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Juegos de fiesta — El Calabozo de Papel. Pictionary, Taboo y Gestos." />
+  <title>Fiestas — El Calabozo de Papel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">⚔ El Calabozo de Papel</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estrategia.html">Estrategia</a></li>
+        <li><a href="familiares.html">Familiares</a></li>
+        <li><a href="fiestas.html" class="active" aria-current="page">Fiestas</a></li>
+        <li><a href="cartas.html">Cartas</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══ NAV INTERNA ══════════════════════════════════ -->
+  <nav class="internal-nav" aria-label="Navegación entre categorías">
+    <div class="internal-nav-inner">
+      <span class="internal-nav-label">Categorías:</span>
+      <a href="index.html">🏠 Inicio</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="estrategia.html">⚔ Estrategia</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="familiares.html">🏠 Familiares</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="fiestas.html" class="current" aria-current="page">🎉 Fiestas</a>
+      <span class="internal-nav-sep" aria-hidden="true">·</span>
+      <a href="cartas.html">🃏 Cartas</a>
+    </div>
+  </nav>
+
+  <!-- ══ CATEGORY HERO ════════════════════════════════ -->
+  <header class="category-hero" role="banner">
+    <span class="category-icon" aria-hidden="true">🎉</span>
+    <h1 class="category-title">Juegos de Fiesta</h1>
+    <p class="category-subtitle">La chispa de cada reunión</p>
+  </header>
+
+  <!-- ══ CONTENIDO PRINCIPAL ══════════════════════════ -->
+  <main class="main-content" id="main">
+
+    <p class="section-label">Catálogo</p>
+    <h2 class="section-title">Juegos Disponibles</h2>
+
+    <div class="games-grid" role="list">
+
+      <!-- ── PICTIONARY ─────────────────────────── -->
+      <article class="game-card" role="listitem">
+        <div class="game-card-img-wrap">
+          <img
+            src="https://picsum.photos/seed/pictionary-draw/400/300"
+            alt="Pictionary — juego de fiesta"
+            loading="lazy"
+          />
+          <span class="badge badge-discount badge-corner" aria-label="Con descuento">🏷 Oferta</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-name">Pictionary</h3>
+          <p class="game-desc">
+            Dibuja la palabra que te tocó y haz que tu equipo la adivine antes de que
+            se acabe el tiempo. Un juego de dibujo y mímica que saca el artista (o el
+            desastre creativo) que todos llevamos dentro.
+          </p>
+          <div class="game-card-footer">
+            <span class="game-price">$25.990</span>
+            <span class="badge badge-discount" aria-label="Con descuento">✔ Con Descuento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── TABOO ──────────────────────────────── -->
+      <article class="game-card" role="listitem">
+        <div class="game-card-img-wrap">
+          <img
+            src="https://picsum.photos/seed/taboo-forbidden/400/300"
+            alt="Taboo — juego de fiesta"
+            loading="lazy"
+          />
+          <span class="badge badge-discount badge-corner" aria-label="Con descuento">🏷 Oferta</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-name">Taboo</h3>
+          <p class="game-desc">
+            Describe la palabra secreta sin usar las palabras prohibidas. Contrarreloj
+            y con un rival listo para presionar el buzzer, Taboo pone a prueba tu
+            vocabulario y creatividad bajo presión extrema.
+          </p>
+          <div class="game-card-footer">
+            <span class="game-price">$23.990</span>
+            <span class="badge badge-discount" aria-label="Con descuento">✔ Con Descuento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── GESTOS ─────────────────────────────── -->
+      <article class="game-card" role="listitem">
+        <div class="game-card-img-wrap">
+          <img
+            src="https://picsum.photos/seed/gestures-mime/400/300"
+            alt="Gestos — juego de fiesta"
+            loading="lazy"
+          />
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-name">Gestos</h3>
+          <p class="game-desc">
+            Mímica pura: representa palabras, películas y frases usando solo tu cuerpo
+            y sin emitir un solo sonido. El caos garantizado y las carcajadas aseguradas
+            hacen de Gestos el rey de las noches de juegos.
+          </p>
+          <div class="game-card-footer">
+            <span class="game-price">$18.990</span>
+            <span class="badge badge-no-discount" aria-label="Sin descuento">✖ Sin Descuento</span>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /games-grid -->
+
+    <hr class="divider-gold" aria-hidden="true" />
+
+    <!-- Navegación entre categorías (inferior) -->
+    <nav aria-label="Navegar entre categorías" style="text-align:center; padding: 1rem 0;">
+      <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+      <p style="font-family: var(--font-heading); font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--clr-text-muted); margin-bottom: 0.75rem;">
+        Seguir explorando
+      </p>
+      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+        <a href="estrategia.html" style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">⚔ Estrategia</a>
+        <a href="familiares.html" style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">🏠 Familiares</a>
+        <a href="cartas.html"    style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">🃏 Cartas</a>
+        <a href="index.html"     style="display:inline-flex; gap:0.3em; font-family:var(--font-heading); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold); text-decoration:none; padding:0.5em 1em; border:1px solid var(--clr-border-gold); border-radius:4px; transition:all 0.3s ease;">← Volver al Inicio</a>
+      </div>
+    </nav>
+
+  </main>
+
+  <!-- ══ FOOTER ════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-brand">⚔ El Calabozo de Papel</p>
+    <p class="footer-text">
+      Catálogo de Juegos de Mesa &mdash; Todos los derechos reservados &copy; 2025
+    </p>
+  </footer>
+
+</body>
+</html>
