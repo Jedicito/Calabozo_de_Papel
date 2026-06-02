@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Crear cuenta — El Calabozo de Papel. Regístrate para acceder a recompensas exclusivas." />
+  <title>Crear Cuenta — El Calabozo de Papel</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Estilos propios (sobrescriben Bootstrap donde sea necesario) -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">⚔ El Calabozo de Papel</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estrategia.html">Estrategia</a></li>
+        <li><a href="familiares.html">Familiares</a></li>
+        <li><a href="fiestas.html">Fiestas</a></li>
+        <li><a href="cartas.html">Cartas</a></li>
+        <li><a href="registro.html" class="active" aria-current="page">Crear Cuenta</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══ HERO DEL FORMULARIO ══════════════════════════ -->
+  <header class="form-hero" role="banner">
+    <span class="form-hero-icon" aria-hidden="true">📜</span>
+    <h1 class="category-title">Crear Cuenta</h1>
+    <p class="category-subtitle">Únete al gremio y acumula recompensas en cada compra</p>
+  </header>
+
+  <!-- ══ CONTENIDO PRINCIPAL ══════════════════════════ -->
+  <main class="form-wrapper" id="main">
+
+    <!-- Banner de éxito (oculto hasta que JS lo muestre) -->
+    <div
+      id="success-banner"
+      class="success-banner oculto"
+      role="alert"
+      aria-live="polite"
+      aria-hidden="true"
+    >
+      <span class="banner-icon" aria-hidden="true">🎉</span>
+      <h3>¡Bienvenido al Calabozo, aventurero!</h3>
+      <p>
+        Tu cuenta <strong id="banner-usuario"></strong> ha sido creada con éxito.<br>
+        Pronto podrás canjear tus recompensas.
+      </p>
+    </div>
+
+    <!-- ══ TARJETA DEL FORMULARIO ═════════════════════ -->
+    <div class="form-card">
+
+      <form id="form-registro" novalidate aria-label="Formulario de registro">
+
+        <!-- ── SECCIÓN 1: Datos personales ─────────── -->
+        <p class="section-label" style="margin-bottom: var(--sp-md);">Datos personales</p>
+
+        <div class="row">
+
+          <!-- Nombre completo -->
+          <div class="col-12 campo-grupo">
+            <label for="nombre">
+              Nombre completo <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              class="campo-input"
+              placeholder="Ej: Arthas Menethil"
+              autocomplete="name"
+              aria-required="true"
+              aria-describedby="error-nombre"
+            />
+            <span class="campo-error" id="error-nombre" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Nombre de usuario -->
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="usuario">
+              Nombre de usuario <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              class="campo-input"
+              placeholder="Ej: arthas99"
+              autocomplete="username"
+              aria-required="true"
+              aria-describedby="error-usuario hint-usuario"
+            />
+            <span class="campo-hint" id="hint-usuario">Sin espacios, mínimo 4 caracteres.</span>
+            <span class="campo-error" id="error-usuario" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Correo electrónico -->
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="email">
+              Correo electrónico <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="campo-input"
+              placeholder="tu@correo.cl"
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="error-email"
+            />
+            <span class="campo-error" id="error-email" role="alert" aria-live="polite"></span>
+          </div>
+
+        </div><!-- /row datos personales -->
+
+        <hr class="form-divider" aria-hidden="true" />
+
+        <!-- ── SECCIÓN 2: Contraseña ────────────────── -->
+        <p class="section-label" style="margin-bottom: var(--sp-md);">Contraseña de acceso</p>
+
+        <div class="row">
+
+          <!-- Contraseña -->
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="clave">
+              Contraseña <span class="req" aria-hidden="true">*</span>
+            </label>
+            <div class="input-pass-wrap">
+              <input
+                type="password"
+                id="clave"
+                name="clave"
+                class="campo-input"
+                placeholder="••••••••"
+                autocomplete="new-password"
+                aria-required="true"
+                aria-describedby="error-clave hint-clave"
+                maxlength="18"
+              />
+              <button
+                type="button"
+                class="btn-toggle-pass"
+                data-target="clave"
+                aria-label="Mostrar contraseña"
+                title="Mostrar / ocultar contraseña"
+              >
+                <span class="icono-ojo" aria-hidden="true">🙈</span>
+              </button>
+            </div>
+            <span class="campo-hint" id="hint-clave">6–18 caracteres, 1 mayúscula y 1 número.</span>
+            <!-- Barra de fortaleza -->
+            <div class="barra-fortaleza" aria-hidden="true">
+              <div class="barra-progreso">
+                <div id="barra-clave" class="barra-progreso-fill"></div>
+              </div>
+              <span id="texto-fortaleza"></span>
+            </div>
+            <span class="campo-error" id="error-clave" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Repetir contraseña -->
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="repetir-clave">
+              Repetir contraseña <span class="req" aria-hidden="true">*</span>
+            </label>
+            <div class="input-pass-wrap">
+              <input
+                type="password"
+                id="repetir-clave"
+                name="repetir-clave"
+                class="campo-input"
+                placeholder="••••••••"
+                autocomplete="new-password"
+                aria-required="true"
+                aria-describedby="error-repetir"
+                maxlength="18"
+              />
+              <button
+                type="button"
+                class="btn-toggle-pass"
+                data-target="repetir-clave"
+                aria-label="Mostrar contraseña"
+                title="Mostrar / ocultar contraseña"
+              >
+                <span class="icono-ojo" aria-hidden="true">🙈</span>
+              </button>
+            </div>
+            <span class="campo-error" id="error-repetir" role="alert" aria-live="polite"></span>
+          </div>
+
+        </div><!-- /row contraseña -->
+
+        <hr class="form-divider" aria-hidden="true" />
+
+        <!-- ── SECCIÓN 3: Datos adicionales ──────────── -->
+        <p class="section-label" style="margin-bottom: var(--sp-md);">Datos adicionales</p>
+
+        <div class="row">
+
+          <!-- Fecha de nacimiento -->
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="nacimiento">
+              Fecha de nacimiento <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="date"
+              id="nacimiento"
+              name="nacimiento"
+              class="campo-input"
+              autocomplete="bday"
+              aria-required="true"
+              aria-describedby="error-nacimiento hint-nacimiento"
+            />
+            <span class="campo-hint" id="hint-nacimiento">Debes tener al menos 13 años.</span>
+            <span class="campo-error" id="error-nacimiento" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Dirección de despacho (opcional) -->
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="direccion">
+              Dirección de despacho
+              <span class="campo-opcional-tag" aria-label="campo opcional">Opcional</span>
+            </label>
+            <input
+              type="text"
+              id="direccion"
+              name="direccion"
+              class="campo-input"
+              placeholder="Calle, número, ciudad…"
+              autocomplete="street-address"
+              aria-describedby="hint-direccion"
+            />
+            <span class="campo-hint" id="hint-direccion">Puedes completarla luego desde tu perfil.</span>
+            <span class="campo-error" id="error-direccion" role="alert" aria-live="polite"></span>
+          </div>
+
+        </div><!-- /row datos adicionales -->
+
+        <!-- ── Nota de campos obligatorios ─────────── -->
+        <p style="font-size:0.78rem; color:var(--clr-text-muted); margin-top:var(--sp-sm);">
+          <span style="color:var(--clr-amber);">*</span> Campos obligatorios
+        </p>
+
+        <!-- ── Botones ──────────────────────────────── -->
+        <div class="form-actions">
+          <button type="submit" id="btn-enviar" class="btn-submit">
+            ⚔ Crear mi cuenta
+          </button>
+          <button type="button" id="btn-limpiar" class="btn-clear">
+            ↺ Limpiar
+          </button>
+        </div>
+
+      </form><!-- /form-registro -->
+
+      <!-- Link de retorno -->
+      <p class="form-footer-link">
+        ¿Ya tienes cuenta? <a href="index.html">Volver al inicio</a>
+      </p>
+
+    </div><!-- /form-card -->
+
+  </main>
+
+  <!-- ══ FOOTER ════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-brand">⚔ El Calabozo de Papel</p>
+    <p class="footer-text">
+      Catálogo de Juegos de Mesa &mdash; Todos los derechos reservados &copy; 2025
+    </p>
+  </footer>
+
+  <!-- Bootstrap 5 JS (Bundle con Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmFSkTnWuBmGMxk1E7Fh6X/3dRr"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Script de validación del registro -->
+  <script src="scripts/registro.js"></script>
+
+</body>
+</html>

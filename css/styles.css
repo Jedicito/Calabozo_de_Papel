@@ -879,3 +879,350 @@ ul {
     font-size: 1.05rem;
   }
 }
+
+
+/* ══════════════════════════════════════════════════
+   FORMULARIO DE REGISTRO — styles adicionales
+   ══════════════════════════════════════════════════ */
+
+/* ── Sección hero del formulario ─────────────────── */
+.form-hero {
+  position: relative;
+  text-align: center;
+  padding: var(--sp-xl) var(--sp-xl) var(--sp-lg);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(200, 136, 10, 0.10) 0%, transparent 60%),
+    linear-gradient(180deg, var(--clr-surface) 0%, var(--clr-bg) 100%);
+  border-bottom: 2px solid var(--clr-border);
+}
+
+.form-hero-icon {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: var(--sp-sm);
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Contenedor del formulario ────────────────────── */
+.form-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--sp-2xl) var(--sp-xl);
+}
+
+/* ── Tarjeta del formulario ───────────────────────── */
+.form-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-xl);
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ── Grupos de campo ──────────────────────────────── */
+.campo-grupo {
+  margin-bottom: var(--sp-lg);
+}
+
+.campo-grupo label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-xs);
+}
+
+.campo-grupo label .req {
+  color: var(--clr-amber);
+  margin-left: 3px;
+}
+
+/* ── Inputs, selects, textareas ───────────────────── */
+.campo-input {
+  width: 100%;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-md);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.65rem 1rem;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.campo-input:focus {
+  border-color: var(--clr-gold-dim);
+  background: var(--clr-card-hover);
+  box-shadow: 0 0 0 3px rgba(200, 136, 10, 0.18);
+}
+
+.campo-input::placeholder {
+  color: var(--clr-text-muted);
+  opacity: 0.6;
+}
+
+/* ── Estados válido / inválido (manipulación JS) ──── */
+.campo-input.campo-valido {
+  border-color: #2d7a1c;
+  box-shadow: 0 0 0 2px rgba(45, 122, 28, 0.20);
+}
+
+.campo-input.campo-invalido {
+  border-color: #8a1c1c;
+  box-shadow: 0 0 0 2px rgba(138, 28, 28, 0.25);
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-5px); }
+  60%       { transform: translateX(5px); }
+  80%       { transform: translateX(-3px); }
+}
+
+/* ── Mensaje de error por campo ───────────────────── */
+.campo-error {
+  display: none;
+  margin-top: var(--sp-xs);
+  font-size: 0.82rem;
+  font-family: var(--font-body);
+  font-style: italic;
+  color: #e07070;
+  transition: opacity 0.2s ease;
+}
+
+/* ── Hint / ayuda bajo el campo ───────────────────── */
+.campo-hint {
+  display: block;
+  margin-top: var(--sp-xs);
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  font-style: italic;
+}
+
+/* ── Wrapper para input + botón de ojo ───────────── */
+.input-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-pass-wrap .campo-input {
+  padding-right: 3rem;
+}
+
+.btn-toggle-pass {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.1rem;
+  color: var(--clr-text-muted);
+  transition: color var(--transition);
+}
+
+.btn-toggle-pass:hover {
+  color: var(--clr-gold);
+}
+
+/* ── Barra de fortaleza de contraseña ─────────────── */
+.barra-fortaleza {
+  margin-top: var(--sp-sm);
+}
+
+.barra-progreso {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--clr-border);
+  overflow: hidden;
+}
+
+.barra-progreso-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.barra-muy-debil  { background: #c0392b; }
+.barra-debil      { background: #e67e22; }
+.barra-regular    { background: #f1c40f; }
+.barra-fuerte     { background: #27ae60; }
+.barra-muy-fuerte { background: #1abc9c; }
+
+#texto-fortaleza {
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+  font-style: italic;
+  margin-top: 3px;
+  display: block;
+  min-height: 1em;
+}
+
+/* ── Sección de campo opcional ────────────────────── */
+.campo-opcional-tag {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-sm);
+  padding: 0.15em 0.5em;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+/* ── Divisor dentro del formulario ───────────────── */
+.form-divider {
+  border: none;
+  border-top: 1px solid var(--clr-border);
+  margin: var(--sp-lg) 0;
+}
+
+/* ── Botones del formulario ───────────────────────── */
+.form-actions {
+  display: flex;
+  gap: var(--sp-md);
+  margin-top: var(--sp-xl);
+  flex-wrap: wrap;
+}
+
+.btn-submit {
+  flex: 1;
+  min-width: 160px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-bg);
+  background: linear-gradient(135deg, var(--clr-gold), var(--clr-amber));
+  border: none;
+  border-radius: var(--r-md);
+  padding: 0.85rem 1.5rem;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  box-shadow: 0 4px 15px rgba(200, 136, 10, 0.35);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(200, 136, 10, 0.5);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+.btn-clear {
+  flex: 0 0 auto;
+  min-width: 120px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-md);
+  padding: 0.85rem 1.2rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-clear:hover {
+  color: var(--clr-parchment);
+  border-color: var(--clr-stone-light);
+  background: rgba(255,255,255,0.04);
+}
+
+/* ── Banner de éxito (manipulado por JS) ─────────── */
+.success-banner {
+  background: linear-gradient(135deg, rgba(13, 48, 24, 0.95), rgba(20, 70, 35, 0.9));
+  border: 1px solid #2d7a1c;
+  border-radius: var(--r-lg);
+  padding: var(--sp-lg) var(--sp-xl);
+  margin-bottom: var(--sp-xl);
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(45, 122, 28, 0.3);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.success-banner .banner-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--sp-sm);
+}
+
+.success-banner h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: #6ddb8a;
+  margin-bottom: var(--sp-xs);
+}
+
+.success-banner p {
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+}
+
+.success-banner strong {
+  color: var(--clr-gold-light);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ── Link "¿Ya tienes cuenta?" ───────────────────── */
+.form-footer-link {
+  text-align: center;
+  margin-top: var(--sp-lg);
+  font-size: 0.9rem;
+  color: var(--clr-text-muted);
+}
+
+.form-footer-link a {
+  color: var(--clr-gold);
+  font-weight: 600;
+}
+
+/* ── Overrides Bootstrap dentro del formulario ────── */
+.form-card .row {
+  --bs-gutter-x: 1.5rem;
+}
+
+/* ══════════════════════════════════════════════════
+   MEDIA QUERIES — formulario responsivo
+   ══════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+  .form-wrapper {
+    padding: var(--sp-xl) var(--sp-md);
+  }
+
+  .form-card {
+    padding: var(--sp-lg) var(--sp-md);
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-clear {
+    min-width: 100%;
+  }
+}
