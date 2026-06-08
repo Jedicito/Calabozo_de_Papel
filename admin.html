@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — El Calabozo de Papel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">⚔ El Calabozo de Papel</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estrategia.html">Estrategia</a></li>
+        <li><a href="familiares.html">Familiares</a></li>
+        <li><a href="fiestas.html">Fiestas</a></li>
+        <li><a href="cartas.html">Cartas</a></li>
+        <li id="nav-admin-item"  style="display:none"><a href="admin.html" class="active" aria-current="page">Panel Admin</a></li>
+        <li id="nav-user-item"   style="display:none"><a href="perfil.html" id="nav-user-name"></a></li>
+        <li id="nav-logout-item" style="display:none"><button class="nav-btn-logout" onclick="cdpLogout()">Cerrar Sesión</button></li>
+        <li id="nav-login-item"><a href="login.html">Iniciar Sesión</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="form-hero">
+    <span class="form-hero-icon" aria-hidden="true">🛡️</span>
+    <h1 class="category-title">Panel de Administración</h1>
+    <p class="category-subtitle">Gestión de usuarios registrados</p>
+  </header>
+
+  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;"></div>
+
+  <!-- Modal de confirmación de eliminación -->
+  <div class="modal fade" id="modal-eliminar" tabindex="-1" aria-labelledby="modal-eliminar-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content admin-modal-content">
+        <div class="modal-header admin-modal-header">
+          <h5 class="modal-title" id="modal-eliminar-label">⚠ Confirmar eliminación</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>¿Estás seguro de que deseas eliminar al usuario <strong id="modal-nombre-usuario"></strong>?</p>
+          <p class="campo-hint">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-footer admin-modal-footer">
+          <button type="button" class="btn-clear" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn-submit btn-danger-submit" id="btn-confirmar-eliminar">Eliminar usuario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content" id="main" style="max-width:1300px;">
+
+    <div class="admin-header-bar">
+      <div>
+        <p class="section-label">Gestión</p>
+        <h2 class="section-title" style="margin-bottom:0;">Usuarios Registrados</h2>
+      </div>
+      <div id="admin-contador" class="admin-badge"></div>
+    </div>
+
+    <!-- Buscador -->
+    <div class="admin-search-wrap">
+      <input type="text" id="admin-buscador" class="campo-input admin-search-input"
+        placeholder="🔍 Buscar por nombre, usuario o correo…"
+        aria-label="Buscar usuarios"/>
+    </div>
+
+    <!-- Tabla (scroll horizontal en móvil) -->
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="admin-tabla" aria-label="Lista de usuarios">
+        <thead>
+          <tr>
+            <th scope="col">Usuario</th>
+            <th scope="col">Nombre completo</th>
+            <th scope="col">Correo</th>
+            <th scope="col">Fecha nac.</th>
+            <th scope="col">Dirección</th>
+            <th scope="col">Registro</th>
+            <th scope="col">Cambio de contraseña</th>
+            <th scope="col" class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody">
+          <!-- Filas generadas por admin.js -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Estado vacío -->
+    <div id="admin-vacio" class="empty-state" style="display:none;">
+      <p>🧙 No hay usuarios registrados todavía.</p>
+    </div>
+
+    <!-- Sin resultados en búsqueda -->
+    <div id="admin-sin-resultados" class="empty-state" style="display:none;">
+      <p>🔍 Ningún usuario coincide con la búsqueda.</p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-brand">⚔ El Calabozo de Papel</p>
+    <p class="footer-text">Catálogo de Juegos de Mesa &mdash; Todos los derechos reservados &copy; 2025</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmFSkTnWuBmGMxk1E7Fh6X/3dRr" crossorigin="anonymous"></script>
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/admin.js"></script>
+</body>
+</html>

@@ -19,7 +19,10 @@
         <li><a href="familiares.html">Familiares</a></li>
         <li><a href="fiestas.html">Fiestas</a></li>
         <li><a href="cartas.html">Cartas</a></li>
-        <li><a href="registro.html">Crear Cuenta</a></li>
+        <li id="nav-admin-item"  style="display:none"><a href="admin.html">Panel Admin</a></li>
+        <li id="nav-user-item"   style="display:none"><a href="perfil.html" id="nav-user-name"></a></li>
+        <li id="nav-logout-item" style="display:none"><button class="nav-btn-logout" onclick="cdpLogout()">Cerrar Sesión</button></li>
+        <li id="nav-login-item"><a href="login.html">Iniciar Sesión</a></li>
       </ul>
     </div>
   </nav>
@@ -131,5 +134,6 @@
     </p>
   </footer>
 
+  <script src="scripts/auth.js"></script>
 </body>
 </html>

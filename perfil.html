@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil — El Calabozo de Papel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">⚔ El Calabozo de Papel</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estrategia.html">Estrategia</a></li>
+        <li><a href="familiares.html">Familiares</a></li>
+        <li><a href="fiestas.html">Fiestas</a></li>
+        <li><a href="cartas.html">Cartas</a></li>
+        <li id="nav-admin-item"  style="display:none"><a href="admin.html">Panel Admin</a></li>
+        <li id="nav-user-item"   style="display:none"><a href="perfil.html" id="nav-user-name" class="active" aria-current="page"></a></li>
+        <li id="nav-logout-item" style="display:none"><button class="nav-btn-logout" onclick="cdpLogout()">Cerrar Sesión</button></li>
+        <li id="nav-login-item"><a href="login.html">Iniciar Sesión</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="form-hero">
+    <span class="form-hero-icon" aria-hidden="true">👤</span>
+    <h1 class="category-title">Mi Perfil</h1>
+    <p class="category-subtitle">Actualiza tus datos de aventurero</p>
+  </header>
+
+  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;"></div>
+
+  <main class="form-wrapper" id="main">
+    <div class="form-card">
+
+      <form id="form-perfil" novalidate aria-label="Formulario de edición de perfil">
+
+        <!-- ── Datos personales ───────────────────── -->
+        <p class="section-label" style="margin-bottom:var(--sp-md);">Datos personales</p>
+        <div class="row">
+
+          <div class="col-12 campo-grupo">
+            <label for="p-nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="p-nombre" class="campo-input"
+              placeholder="Tu nombre completo" autocomplete="name"
+              aria-required="true" aria-describedby="error-p-nombre"/>
+            <span class="campo-error" id="error-p-nombre" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="p-usuario">Nombre de usuario <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="p-usuario" class="campo-input"
+              placeholder="Sin espacios, mín. 4 caracteres" autocomplete="username"
+              aria-required="true" aria-describedby="error-p-usuario"/>
+            <span class="campo-error" id="error-p-usuario" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="p-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="p-email" class="campo-input"
+              placeholder="tu@correo.cl" autocomplete="email"
+              aria-required="true" aria-describedby="error-p-email"/>
+            <span class="campo-error" id="error-p-email" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="p-nacimiento">Fecha de nacimiento</label>
+            <input type="date" id="p-nacimiento" class="campo-input"
+              autocomplete="bday" aria-describedby="error-p-nacimiento"/>
+            <span class="campo-error" id="error-p-nacimiento" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="col-12 col-md-6 campo-grupo">
+            <label for="p-direccion">
+              Dirección de despacho
+              <span class="campo-opcional-tag" aria-label="campo opcional">Opcional</span>
+            </label>
+            <input type="text" id="p-direccion" class="campo-input"
+              placeholder="Calle, número, ciudad…" autocomplete="street-address"/>
+          </div>
+
+        </div>
+
+        <hr class="form-divider" aria-hidden="true"/>
+
+        <!-- ── Cambiar contraseña ─────────────────── -->
+        <p class="section-label" style="margin-bottom:var(--sp-xs);">Cambiar contraseña</p>
+        <p class="campo-hint" style="margin-bottom:var(--sp-md);">
+          Deja estos campos vacíos si no deseas cambiar tu contraseña.
+        </p>
+        <div class="row">
+
+          <div class="col-12 col-md-4 campo-grupo">
+            <label for="p-clave-actual">Contraseña actual</label>
+            <div class="input-pass-wrap">
+              <input type="password" id="p-clave-actual" class="campo-input"
+                placeholder="••••••••" maxlength="18" autocomplete="current-password"
+                aria-describedby="error-p-clave-actual"/>
+              <button type="button" class="btn-toggle-pass" data-target="p-clave-actual" aria-label="Mostrar contraseña">
+                <span class="icono-ojo" aria-hidden="true">🙈</span>
+              </button>
+            </div>
+            <span class="campo-error" id="error-p-clave-actual" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="col-12 col-md-4 campo-grupo">
+            <label for="p-clave-nueva">Nueva contraseña</label>
+            <div class="input-pass-wrap">
+              <input type="password" id="p-clave-nueva" class="campo-input"
+                placeholder="••••••••" maxlength="18" autocomplete="new-password"
+                aria-describedby="error-p-clave-nueva hint-p-clave"/>
+              <button type="button" class="btn-toggle-pass" data-target="p-clave-nueva" aria-label="Mostrar contraseña">
+                <span class="icono-ojo" aria-hidden="true">🙈</span>
+              </button>
+            </div>
+            <span class="campo-hint" id="hint-p-clave">6–18 car., mayúscula, número y carácter especial.</span>
+            <div class="barra-fortaleza" aria-hidden="true">
+              <div class="barra-progreso"><div id="barra-perfil" class="barra-progreso-fill"></div></div>
+              <span id="texto-fort-perfil"></span>
+            </div>
+            <span class="campo-error" id="error-p-clave-nueva" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="col-12 col-md-4 campo-grupo">
+            <label for="p-clave-repetir">Repetir nueva contraseña</label>
+            <div class="input-pass-wrap">
+              <input type="password" id="p-clave-repetir" class="campo-input"
+                placeholder="••••••••" maxlength="18" autocomplete="new-password"
+                aria-describedby="error-p-clave-repetir"/>
+              <button type="button" class="btn-toggle-pass" data-target="p-clave-repetir" aria-label="Mostrar contraseña">
+                <span class="icono-ojo" aria-hidden="true">🙈</span>
+              </button>
+            </div>
+            <span class="campo-error" id="error-p-clave-repetir" role="alert" aria-live="polite"></span>
+          </div>
+
+        </div>
+
+        <p style="font-size:0.78rem; color:var(--clr-text-muted); margin-top:var(--sp-sm);">
+          <span style="color:var(--clr-amber);">*</span> Campos obligatorios
+        </p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">✔ Guardar cambios</button>
+          <button type="button" class="btn-clear" id="btn-cancelar-perfil">✖ Cancelar</button>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-brand">⚔ El Calabozo de Papel</p>
+    <p class="footer-text">Catálogo de Juegos de Mesa &mdash; Todos los derechos reservados &copy; 2025</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmFSkTnWuBmGMxk1E7Fh6X/3dRr" crossorigin="anonymous"></script>
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/perfil.js"></script>
+</body>
+</html>
